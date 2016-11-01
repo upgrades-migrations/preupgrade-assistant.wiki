@@ -1,1 +1,1 @@
-Welcome to the preupgrade-assistant wiki!
+Contribute to the project: [Contribution wiki page](https://github.com/upgrades-migrations/preupgrade-assistant/wiki/Contribute)
