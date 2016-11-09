@@ -1,1 +1,2 @@
-Contribute to the project: [Contribution wiki page](https://github.com/upgrades-migrations/preupgrade-assistant/wiki/Contribute)
+* [How to contribute to the project](https://github.com/upgrades-migrations/preupgrade-assistant/wiki/Contribute)
+* [Naming convention](https://github.com/upgrades-migrations/preupgrade-assistant/wiki/Naming-convention)
