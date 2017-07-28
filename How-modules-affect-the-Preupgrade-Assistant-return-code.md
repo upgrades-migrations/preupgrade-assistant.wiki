@@ -34,18 +34,18 @@
    * OpenSCAP hasn't run the module's check script
    ** If the exit_x is not called in the check script the result is undefined.
       To be more precise, the result will depend on with which code the check
-      script exits. See the exit codes 1-9 accepted by OpenSCAP below. OpenSCAP
-      evaluates exit codes other than 1-9 as error(3).
+      script exits. See the exit codes 101-109 accepted by OpenSCAP below. OpenSCAP
+      evaluates exit codes other than 101-109 as error(103).
 ```
 Module set API function _exit_x_ tells OpenSCAP to set one of the following results:
 ```
-pass(1), fail(2), error(3), notapplicable(5), informational(8), fixed(9)
+pass(101), fail(102), error(103), notapplicable(105), informational(108), fixed(109)
 ```
-Under certain circumnstances, OpenSCAP can use the following additional results:
+Under certain circumstances, OpenSCAP can use the following additional results:
 ```
-  unknown(4) .. Could not tell what happened
-  notchecked(6) .. Rule doesn't have any check script defined
-  notselected(7) .. Rule was not selected in the XCCDF Benchmark
+  unknown(104) .. Could not tell what happened
+  notchecked(106) .. Rule doesn't have any check script defined
+  notselected(107) .. Rule was not selected in the XCCDF Benchmark
 ```
 
 Then, after getting the XML report from OpenSCAP, the Preupgrade Assistant changes the modules' results as follows:
