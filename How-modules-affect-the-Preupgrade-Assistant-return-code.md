@@ -52,6 +52,6 @@ Then, after getting the XML report from OpenSCAP, the Preupgrade Assistant chang
 - replace _fail_ with:
   - _needs_inspection_ in case the module has SLIGHT or MEDIUM risk
   - _needs_action_ in case the module has HIGH risk
-- replace any non-_fail_ result with error in case the module has any risk, because risks are allowed only when the result is _fail_
+- replace any non-_fail_ result with _error_ in case the module has any risk, because risks are allowed only when the result is _fail_
 - replace _unknown_ with error
 
