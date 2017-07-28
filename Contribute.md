@@ -9,7 +9,7 @@ For those wishing to participate on the development, here are some basic guideli
 
 ## Code style:
   - Try to stick to all the [PEP 8 rules](https://www.python.org/dev/peps/pep-0008/)
-  - Use text editors with real time warning for violating the rules such as:
+  - Use text editors with real time warning about violating the rules such as:
     - PyCharm
     - Sublime text with Anaconda package
     - Visual Studio Code with Python extension
