@@ -1,0 +1,1 @@
+Here be the description of all the data that the Preupgrade Assistant and its modules generate during the system assessment.
