@@ -32,7 +32,9 @@ Assessment exists in form of a directory tree:
     ├── hooks
     ├── kickstart
     ├── noauto_postupgrade.d
+    ├── postmigrate.d
     ├── postupgrade.d
+    ├── preupgrade-scripts
     ├── result.html
     └── result.xml
 
@@ -42,8 +44,11 @@ cleanconf and dirtyconf
 
 <!-- @pstodulk, please clarify:
  *  Is the structure conforming to source or destination distro?
+    - DESTINATION
  *  Are files original or modified by us?
+    - both: in some cases original, in some cases modified
  *  Are there other dirs?
+    - amended already
 -->
 
 These directories store configuration files submitted by modules and intended
@@ -140,3 +145,21 @@ Parent process could log output as following:
 `result.*`. `noauto_postupgrade.d` and similar files.
 
 -->
+
+Special files
+-------------
+
+There are also additional special files inside the assessment dir which are expected to exist for some tools:
+
+    .
+    ├── preupgrade-scripts
+        └── release_version
+
+<!-- TODO: specify:
+    ├── kickstart
+     -- add files that have to exists to make possible creation of the kickstart
+-->
+
+ - **preupgrade-scripts/release_version** - contains two lines where
+   - the first contains version of the system from which the upgrade/migration should be done (e.g.: 6.9)
+   - the second contains version of the system to which the upgrade/migration should be done (e.g.: 7.4)
