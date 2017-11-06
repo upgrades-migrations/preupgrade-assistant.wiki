@@ -146,20 +146,59 @@ Parent process could log output as following:
 
 -->
 
-Special files
--------------
 
-There are also additional special files inside the assessment dir which are expected to exist for some tools:
+preupgrade-scripts
+------------------
+
+Directory preupgrade-scripts contains single file named `release_version`,
+purpose of which is to declare major and minor version numbers of source
+and destination disribution, for which the assessment is valid.
 
     .
     ├── preupgrade-scripts
-        └── release_version
+    :   └── release_version
+
+This file contains exactly two lines in format as follows:
+
+    <sX>.<sY>
+    <dX>.<dY>
+
+where:
+
+ *  `<sX>` and `<sY>` are major and minor version numbers of *source*
+    disribution (i.e. where the upgrade process starts)
+ *  and `<dX>` and `<dY>` are major and minor version numbers of
+    *destination* disribution (i.e. where the upgrade process ends).
+
+Tools performing actual upgrade or migration MUST NOT proceed unless
+the source disribution version matches relevant version.
+
+<!-- TODO: specify: How tools should obey this info?
+
+Only case I know is that r-u-t must not start upgrade if sX/sY don't
+match the running distro.  But what about r-u-t making assertions
+about destination based on ISO/repo paths?  And what about kickstart?
+Should Anaconda abort if an assessment made with 7.4 in mind tries to
+install 7.5?  Should kickstart generator care?
+
+This is why I wrote the rule in such "cowardly" way.. :)  I just don't
+know what the rules should be.
+
+-->
+
+
+### Example ###
+
+If assessment contains following *release_version* file:
+
+    6.9
+    7.4
+
+the assessment is valid only for upgrade from version 6.9 to version 7.4.
+
 
 <!-- TODO: specify:
     ├── kickstart
      -- add files that have to exists to make possible creation of the kickstart
--->
 
- - **preupgrade-scripts/release_version** - contains two lines where
-   - the first contains version of the system from which the upgrade/migration should be done (e.g.: 6.9)
-   - the second contains version of the system to which the upgrade/migration should be done (e.g.: 7.4)
+-->
