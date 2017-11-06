@@ -197,6 +197,22 @@ If assessment contains following *release_version* file:
 the assessment is valid only for upgrade from version 6.9 to version 7.4.
 
 
+
+Legacy hook directories
+-----------------------
+
+`postmigrate.d` and `postupgrade.d` serve an older implemenation of
+hook mechanism.  Files in these directories are simply executed during the respective
+event.
+
+<!-- TODO: discuss:
+I have not provided much detail as I assume we want to abandon these.
+What prevents us from adopting the new hook sys?  API is ready and tested
+regularly.  Not sure about the r-u-t part; IIUaRC @phracek once said
+it was ready, although I don't remember testing it.
+-->
+
+
 <!-- TODO: specify:
     ├── kickstart
      -- add files that have to exists to make possible creation of the kickstart
